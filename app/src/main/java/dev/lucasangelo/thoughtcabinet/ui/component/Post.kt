@@ -23,6 +23,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -67,7 +68,7 @@ import dev.lucasangelo.thoughtcabinet.ui.screen.inspect.InspectMediaListRoute
 import dev.lucasangelo.thoughtcabinet.ui.screen.inspect.InspectPersonaRoute
 import dev.lucasangelo.thoughtcabinet.ui.screen.inspect.InspectPostRoute
 import dev.lucasangelo.thoughtcabinet.util.LinkMetadata
-import dev.lucasangelo.thoughtcabinet.util.darken
+import dev.lucasangelo.thoughtcabinet.util.adaptToTheme
 import dev.lucasangelo.thoughtcabinet.util.fetchLinkMetadata
 import dev.lucasangelo.thoughtcabinet.util.formatInstant
 import dev.lucasangelo.thoughtcabinet.util.mediaDir
@@ -143,11 +144,11 @@ fun Post(
     }
 
     var backgroundColor by remember { mutableStateOf(Color.Black) }
-    backgroundColor = Color(authorEntity.colorTheme).darken()
+    backgroundColor = Color(authorEntity.colorTheme).adaptToTheme()
     if (!isSimplified)
         Column(captureModifier.fillMaxWidth()) {
             repostChain.entries.reversed().forEach { entry ->
-                val repostBackgroundColor = Color(entry.value.colorTheme).darken()
+                val repostBackgroundColor = Color(entry.value.colorTheme).adaptToTheme()
                 PostHeader(
                     entry.value,
                     entry.key,
@@ -297,7 +298,7 @@ fun PostHeader(
                             append(stringResource(R.string.edited))
                         }
                     },
-                    color = Color.White.copy(0.5f)
+                    color = MaterialTheme.colorScheme.onBackground.copy(0.5f)
                 )
             }
         }
@@ -326,7 +327,7 @@ fun PostHeader(
         ModalBottomSheet(
             sheetState = sheetState,
             onDismissRequest = onDismissRequest,
-            containerColor = Color.Black
+            containerColor = MaterialTheme.colorScheme.surface
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally
@@ -541,9 +542,9 @@ fun PostContentReel(
                                     .background(
                                         color =
                                             if (pagerState.currentPage == iteration)
-                                                Color.LightGray
+                                                MaterialTheme.colorScheme.onBackground
                                             else
-                                                Color.LightGray.copy(0.25f)
+                                                MaterialTheme.colorScheme.onBackground.copy(0.25f)
                                     )
                             )
                         }
@@ -602,7 +603,7 @@ fun PostContentLink(
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black)
+                .background(MaterialTheme.colorScheme.background)
                 .alpha(0.5f)
         )
 

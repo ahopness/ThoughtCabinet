@@ -43,7 +43,7 @@ import dev.lucasangelo.thoughtcabinet.ui.component.floatingExtendedTopBarPadding
 import dev.lucasangelo.thoughtcabinet.ui.component.floatingNavigationBarPadding
 import dev.lucasangelo.thoughtcabinet.ui.screen.inspect.InspectPersonaRoute
 import dev.lucasangelo.thoughtcabinet.ui.screen.misc.StatsRoute
-import dev.lucasangelo.thoughtcabinet.util.darken
+import dev.lucasangelo.thoughtcabinet.util.adaptToTheme
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalGridApi::class)
@@ -70,7 +70,6 @@ fun CrowdScreen(
                         })
                     )
                 },
-                customOverlayTransparencyColor = Color.Black,
                 listState = listState,
                 actions = listOf(
                     FloatingExtendedTopBarActionItem(
@@ -144,7 +143,7 @@ fun PersonaTile(
     Box(
         modifier = Modifier
             .aspectRatio(1f/1f)
-            .background(color = backgroundColor.darken())
+            .background(color = backgroundColor.adaptToTheme())
             .border(
                 border = BorderStroke(width = 1.dp, color = Color.Gray),
                 shape = RoundedCornerShape(6.dp)

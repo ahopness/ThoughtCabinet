@@ -1,6 +1,7 @@
 package dev.lucasangelo.thoughtcabinet.ui
 
 import android.app.Activity
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.ripple.RippleAlpha
 import androidx.compose.material3.LocalRippleConfiguration
@@ -9,6 +10,7 @@ import androidx.compose.material3.RippleConfiguration
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
@@ -40,25 +42,49 @@ private val DarkColorScheme = darkColorScheme(
     outline = Color(0xFF8A8A8A),
 )
 
+private val LightColorScheme = lightColorScheme(
+    primary = Color(0xFF1C1B1F),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFF2F2F2),
+    onPrimaryContainer = Color(0xFF1C1B1F),
+    secondary = Color(0xFF4A4A4A),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFE0E0E0),
+    onSecondaryContainer = Color(0xFF1C1B1F),
+    tertiary = Color(0xFF6E6E6E),
+    onTertiary = Color(0xFFFFFFFF),
+    tertiaryContainer = Color(0xFFE6E6E6),
+    onTertiaryContainer = Color(0xFF1C1B1F),
+    background = Color(0xFFFFFFFF),
+    onBackground = Color(0xFF1C1B1F),
+    surface = Color(0xFFFFFFFF),
+    onSurface = Color(0xFF1C1B1F),
+    surfaceVariant = Color(0xFFE8E8E8),
+    onSurfaceVariant = Color(0xFF49454F),
+    outline = Color(0xFF79747E),
+)
+
 @Composable
 fun ThoughtCabinetTheme(
     content: @Composable () -> Unit
 ) {
+    val isDarkTheme = isSystemInDarkTheme()
     val view = LocalView.current
     val activity = view.context as Activity
     val windowInsetsController = WindowCompat.getInsetsController(activity.window, view)
-    windowInsetsController.isAppearanceLightStatusBars = false
-    windowInsetsController.isAppearanceLightNavigationBars = false
+    windowInsetsController.isAppearanceLightStatusBars = !isDarkTheme
+    windowInsetsController.isAppearanceLightNavigationBars = !isDarkTheme
 
-    val rippleConfiguration = RippleConfiguration(
-        color = Color.Black,
-        rippleAlpha = RippleAlpha(
-            pressedAlpha = 0.10f,
-            focusedAlpha = 0.12f,
-            draggedAlpha = 0.08f,
-            hoveredAlpha = 0.04f,
-        )
-    )
+    // NOTE: Not sure (???) might change it back l8r
+//    val rippleConfiguration = RippleConfiguration(
+//        color = if (isDarkTheme) Color.White else Color.Black,
+//        rippleAlpha = RippleAlpha(
+//            pressedAlpha = 0.10f,
+//            focusedAlpha = 0.12f,
+//            draggedAlpha = 0.08f,
+//            hoveredAlpha = 0.04f,
+//        )
+//    )
 
     // NOTE: i made the whole app with the emulator's smaller screen
     // the dpi looked too big on actual devices, scaling it down so it looks ok
@@ -69,11 +95,11 @@ fun ThoughtCabinetTheme(
     )
 
     MaterialTheme(
-        colorScheme = DarkColorScheme,
+        colorScheme = if (isDarkTheme) DarkColorScheme else LightColorScheme,
         typography = Typography(),
     ) {
         CompositionLocalProvider(
-            LocalRippleConfiguration provides rippleConfiguration,
+            LocalRippleConfiguration provides null,//rippleConfiguration,
             LocalDensity provides customDensity
         ) {
             Surface(

@@ -2,6 +2,7 @@ package dev.lucasangelo.thoughtcabinet.ui.component
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SheetState
@@ -31,7 +33,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.lucasangelo.thoughtcabinet.R
 import dev.lucasangelo.thoughtcabinet.data.PersonaEntity
-import dev.lucasangelo.thoughtcabinet.util.darken
+import dev.lucasangelo.thoughtcabinet.util.adaptToTheme
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -87,6 +89,7 @@ fun AuthorSelect(
     }
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val isDarkTheme = isSystemInDarkTheme()
     val scope = rememberCoroutineScope()
     if (showBottomSheet) {
         AuthorSelectModal(
@@ -101,7 +104,7 @@ fun AuthorSelect(
             },
             onPersonaSelected = { index ->
                 onAuthorChanged(crowd[index].id)
-                onAuthorColorAcquired(Color(crowd[index].colorTheme).darken())
+                onAuthorColorAcquired(Color(crowd[index].colorTheme).adaptToTheme(isDarkTheme))
             }
         )
     }
@@ -118,7 +121,7 @@ fun AuthorSelectModal(
     ModalBottomSheet(
         sheetState = sheetState,
         onDismissRequest = onDismissRequest,
-        containerColor = Color.Black
+        containerColor = MaterialTheme.colorScheme.surface
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(16.dp)

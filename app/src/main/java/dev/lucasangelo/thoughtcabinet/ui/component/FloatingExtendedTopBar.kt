@@ -60,7 +60,7 @@ fun BoxScope.FloatingExtendedTopBar(
     onGoBackRequest: () -> Unit = { },
     iconContent: @Composable (Modifier, () -> Float) -> Unit,
     actions: List<FloatingExtendedTopBarActionItem>,
-    customOverlayTransparencyColor: Color = overlayTransparencyColor,
+    customOverlayTransparencyColor: Color = overlayTransparencyColor(),
     listState: LazyListState,
 ) {
     var parentSize by remember { mutableStateOf(IntSize.Zero) }

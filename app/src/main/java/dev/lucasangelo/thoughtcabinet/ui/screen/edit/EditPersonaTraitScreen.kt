@@ -6,6 +6,7 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -48,7 +49,7 @@ import dev.lucasangelo.thoughtcabinet.ui.component.CleanDescriptionButton
 import dev.lucasangelo.thoughtcabinet.ui.component.DeleteConfirmationDialog
 import dev.lucasangelo.thoughtcabinet.ui.component.PagerScaffold
 import dev.lucasangelo.thoughtcabinet.ui.component.PagerScaffoldContent
-import dev.lucasangelo.thoughtcabinet.util.darken
+import dev.lucasangelo.thoughtcabinet.util.adaptToTheme
 import dev.lucasangelo.thoughtcabinet.util.draftsDir
 import dev.lucasangelo.thoughtcabinet.util.lighten
 import dev.lucasangelo.thoughtcabinet.util.traitsDir
@@ -86,7 +87,7 @@ fun EditPersonaTraitScreen(
                 stringResource(R.string.edit_persona_trait_title)
             else
                 stringResource(R.string.add_persona_trait_title),
-        backgroundColor = viewModel.personaColorTheme.darken(),
+        backgroundColor = viewModel.personaColorTheme.adaptToTheme(),
         canGoBack = true,
         onGoBackRequest = { rootNavController.popBackStack() },
         pageCount = 2,
@@ -304,7 +305,7 @@ fun EditPersonaTraitContentImagePicker(
                         if (!viewModel.traitContentIsError)
                             Color.Gray
                         else
-                            Color.Red.lighten(0.75f)
+                            if (isSystemInDarkTheme()) Color.Red.lighten(0.75f) else Color.Red
                 ),
                 modifier = Modifier.size(150.dp),
                 onClick = {

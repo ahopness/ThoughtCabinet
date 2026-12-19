@@ -117,7 +117,6 @@ fun ThoughtsScreen(
                             }),
                     )
                 },
-                customOverlayTransparencyColor = Color.Black,
                 listState = listState,
                 actions = listOf(
                     FloatingExtendedTopBarActionItem(
@@ -227,7 +226,7 @@ fun SettingModal(
     ModalBottomSheet(
         sheetState = sheetState,
         onDismissRequest = onDismissRequest,
-        containerColor = Color.Black
+        containerColor = MaterialTheme.colorScheme.surface
     ) {
         Column(
             horizontalAlignment = Alignment.Start,

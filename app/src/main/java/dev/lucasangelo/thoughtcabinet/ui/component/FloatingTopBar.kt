@@ -29,7 +29,7 @@ fun BoxScope.FloatingTopBar(
     title: String,
     canGoBack: Boolean,
     onGoBackRequest: () -> Unit,
-    customOverlayTransparencyColor: Color = overlayTransparencyColor,
+    customOverlayTransparencyColor: Color = overlayTransparencyColor(),
 ) {
     Box(
         modifier = Modifier

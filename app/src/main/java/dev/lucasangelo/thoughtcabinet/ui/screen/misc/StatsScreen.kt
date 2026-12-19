@@ -39,7 +39,7 @@ import dev.lucasangelo.thoughtcabinet.ui.component.PagerScaffold
 import dev.lucasangelo.thoughtcabinet.ui.component.PagerScaffoldContent
 import dev.lucasangelo.thoughtcabinet.ui.component.PersonaProfilePicture
 import dev.lucasangelo.thoughtcabinet.ui.component.pagerScaffoldContentSpacing
-import dev.lucasangelo.thoughtcabinet.util.darken
+import dev.lucasangelo.thoughtcabinet.util.adaptToTheme
 import kotlinx.serialization.Serializable
 import java.time.Instant
 import java.time.temporal.ChronoUnit
@@ -139,7 +139,7 @@ fun StatsScreen(
                         items(crowd.values.toList(), key = { it.id }) { persona ->
                             Box(
                                 modifier = Modifier
-                                    .background(Color(persona.colorTheme).darken())
+                                    .background(Color(persona.colorTheme).adaptToTheme())
                                     .clip(RoundedCornerShape(6.dp))
                                     .border(
                                         border = BorderStroke(width = 1.dp, color = Color.Gray),

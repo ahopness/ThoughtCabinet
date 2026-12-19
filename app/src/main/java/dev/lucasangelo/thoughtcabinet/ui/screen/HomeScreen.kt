@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -53,7 +54,6 @@ fun HomeScreen(
 
         val coroutineScope = rememberCoroutineScope()
         FloatingNavigationBar(
-            customOverlayTransparencyColor = Color.Black,
             tabItems = listOf(
                 FloatingNavigationActionItem(
                     icon = R.drawable.icon_list,

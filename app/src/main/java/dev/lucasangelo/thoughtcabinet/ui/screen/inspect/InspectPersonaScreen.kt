@@ -81,7 +81,7 @@ import dev.lucasangelo.thoughtcabinet.ui.component.floatingNavigationBarPadding
 import dev.lucasangelo.thoughtcabinet.ui.screen.edit.EditPersonaRoute
 import dev.lucasangelo.thoughtcabinet.ui.screen.edit.EditPersonaTraitRoute
 import dev.lucasangelo.thoughtcabinet.util.LinkMetadata
-import dev.lucasangelo.thoughtcabinet.util.darken
+import dev.lucasangelo.thoughtcabinet.util.adaptToTheme
 import dev.lucasangelo.thoughtcabinet.util.draftsDir
 import dev.lucasangelo.thoughtcabinet.util.fetchLinkMetadata
 import dev.lucasangelo.thoughtcabinet.util.traitsDir
@@ -127,7 +127,7 @@ fun InspectPersonaScreen(
 
     val listState = rememberLazyListState()
     CleanScaffold(
-        backgroundColor = Color(viewModel.persona?.colorTheme ?: 0).darken(),
+        backgroundColor = Color(viewModel.persona?.colorTheme ?: 0).adaptToTheme(),
         topBar = {
             FloatingExtendedTopBar(
                 title = viewModel.persona?.name ?: "",
@@ -333,7 +333,7 @@ fun InspectPersonaTraitManipulationModal(
     ModalBottomSheet(
         sheetState = sheetState,
         onDismissRequest = onDismissRequest,
-        containerColor = Color.Black
+        containerColor = MaterialTheme.colorScheme.surface
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -441,7 +441,7 @@ fun PersonaTraitTile(
     Box(
         modifier = modifier
             .aspectRatio(1f/1f)
-            .background(backgroundColor.darken(0.8f))
+            .background(backgroundColor.adaptToTheme())//0.8f))
             .clip(RoundedCornerShape(6.dp))
             .border(
                 border = BorderStroke(width = 1.dp, color = Color.Gray),

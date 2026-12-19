@@ -8,6 +8,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,6 +26,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -67,7 +69,7 @@ import dev.lucasangelo.thoughtcabinet.ui.component.PagerScaffold
 import dev.lucasangelo.thoughtcabinet.ui.component.PagerScaffoldContent
 import dev.lucasangelo.thoughtcabinet.ui.component.PostContentMediaItem
 import dev.lucasangelo.thoughtcabinet.ui.component.pagerScaffoldContentSpacing
-import dev.lucasangelo.thoughtcabinet.util.darken
+import dev.lucasangelo.thoughtcabinet.util.adaptToTheme
 import dev.lucasangelo.thoughtcabinet.util.draftsDir
 import dev.lucasangelo.thoughtcabinet.util.lighten
 import dev.lucasangelo.thoughtcabinet.util.mediaDir
@@ -100,7 +102,12 @@ fun EditPostScreen(
         viewModel.fetchPost(id, repostOf)
     }
 
-    val animatedPersonaColorTheme by animateColorAsState(viewModel.personaColorTheme.darken())
+    val animatedPersonaColorTheme by animateColorAsState(
+        if (viewModel.postAuthorId != null)
+            viewModel.personaColorTheme.adaptToTheme()
+        else
+            MaterialTheme.colorScheme.background
+    )
     PagerScaffold(
         title =
             if (repostOf != null) // NOTE: ugly :(, but works :)
@@ -238,7 +245,7 @@ fun EditPostContent(
                 if (!viewModel.postAuthorIsError)
                     Color.Gray
                 else
-                    Color.Red.lighten(0.75f),
+                    if (isSystemInDarkTheme()) Color.Red.lighten(0.75f) else Color.Red,
             modifier = defaultModifier
         )
 
@@ -446,7 +453,7 @@ fun EditPostMediaList(
                         if (!viewModel.postMediaIsError)
                             Color.Gray
                         else
-                            Color.Red.lighten(0.75f)
+                            if (isSystemInDarkTheme()) Color.Red.lighten(0.75f) else Color.Red
                 ),
                 modifier = Modifier.size(if (large) 250.dp else 100.dp),
                 onClick = {
@@ -488,7 +495,7 @@ fun EditPostMediaList(
         ModalBottomSheet(
             sheetState = sheetState,
             onDismissRequest = onDismissRequest,
-            containerColor = Color.Black
+            containerColor = MaterialTheme.colorScheme.surface
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally

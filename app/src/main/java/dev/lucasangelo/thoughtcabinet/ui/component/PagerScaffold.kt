@@ -18,6 +18,7 @@ import androidx.compose.foundation.pager.PagerScope
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -34,12 +35,12 @@ import kotlinx.coroutines.launch
 @Composable
 fun PagerScaffold(
     title: String,
-    backgroundColor: Color = Color.Black,
+    backgroundColor: Color = MaterialTheme.colorScheme.background,
     canGoBack: Boolean = true,
     onGoBackRequest: () -> Unit = {},
     pageCount: Int,
     initialPage: Int = 0,
-    customOverlayTransparencyColor: Color = overlayTransparencyColor,
+    customOverlayTransparencyColor: Color = overlayTransparencyColor(),
     prelude: @Composable () -> Unit = {},
     pageContent:
         @Composable PagerScope.(
@@ -104,9 +105,9 @@ fun PagerScaffold(
                                 .size(8.dp)
                                 .background( color =
                                     if (pagerState.currentPage == iteration)
-                                        Color.LightGray
+                                        MaterialTheme.colorScheme.onBackground
                                     else
-                                        Color.DarkGray
+                                        Color.Gray.copy(alpha = 0.4f)
                                 )
                         )
                     }

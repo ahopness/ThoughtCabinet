@@ -1,6 +1,7 @@
 package dev.lucasangelo.thoughtcabinet.ui.screen.inspect
 
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -33,7 +34,7 @@ fun InspectMediaListScreen(
 
     PagerScaffold(
         title = "",
-        backgroundColor = Color.Black,
+        backgroundColor = MaterialTheme.colorScheme.background,
         onGoBackRequest = { rootNavController.popBackStack() },
         pageCount = list.size,
         initialPage = startAt

@@ -39,6 +39,7 @@ class EditPersonaViewModel(
     var persona by mutableStateOf<PersonaEntity?>(null)
         private set
     fun fetchPersona(id: Long?) {
+        if (hasLoadedPersona) return
         viewModelScope.launch {
             persona = if (id != null) repository.getPersona(id) else null
             persona?.let {

@@ -2,6 +2,7 @@ package dev.lucasangelo.thoughtcabinet.ui.screen.inspect
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -61,7 +62,7 @@ import dev.lucasangelo.thoughtcabinet.ui.component.Post
 import dev.lucasangelo.thoughtcabinet.ui.component.floatingNavigationBarPadding
 import dev.lucasangelo.thoughtcabinet.ui.component.floatingTopBarPadding
 import dev.lucasangelo.thoughtcabinet.ui.component.pagerScaffoldContentSpacing
-import dev.lucasangelo.thoughtcabinet.util.darken
+import dev.lucasangelo.thoughtcabinet.util.adaptToTheme
 import dev.lucasangelo.thoughtcabinet.util.formatInstant
 import dev.lucasangelo.thoughtcabinet.util.lighten
 import dev.lucasangelo.thoughtcabinet.viewmodel.InspectPostViewModel
@@ -105,7 +106,7 @@ fun InspectPostScreen(
     var editingComment by remember { mutableStateOf<CommentEntity?>(null) }
 
     CleanScaffold(
-        backgroundColor = Color(thoughtAuthor.colorTheme).darken(),
+        backgroundColor = Color(thoughtAuthor.colorTheme).adaptToTheme(),
         topBar = {
             FloatingTopBar(
                 title = stringResource(R.string.post),
@@ -284,7 +285,7 @@ fun Comment(
                 text = formatInstant(comment.createdAt, "MMMM d")
                     .replaceFirstChar { it.titlecase() },
                 style = MaterialTheme.typography.bodySmall,
-                color = Color.White.copy(0.5f)
+                color = MaterialTheme.colorScheme.onBackground.copy(0.5f)
             )
         }
     }
@@ -302,7 +303,7 @@ fun Comment(
         ModalBottomSheet(
             sheetState = sheetState,
             onDismissRequest = onDismissRequest,
-            containerColor = Color.Black
+            containerColor = MaterialTheme.colorScheme.surface
         ) {
             CleanIconButton(
                 action = stringResource(R.string.edit),
@@ -344,9 +345,10 @@ fun EditCommentModal(
     viewModel: InspectPostViewModel,
 ) {
     val context = LocalContext.current
-    var commentCreationBackgroundColor by remember { mutableStateOf(
-        Color(crowd[editingComment?.authorId]?.colorTheme ?: Color.Black.toArgb()).darken()
-    ) }
+    val defaultCommentBgColor =
+        crowd[editingComment?.authorId]?.let { Color(it.colorTheme).adaptToTheme() }
+            ?: MaterialTheme.colorScheme.surface
+    var commentCreationBackgroundColor by remember { mutableStateOf(defaultCommentBgColor) }
     val animatedCommentCreationBackgroundColor
             by animateColorAsState(commentCreationBackgroundColor)
 
@@ -389,7 +391,7 @@ fun EditCommentModal(
                 crowd.values.toList(),
                 borderColor =
                     if (authorSelectIsError)
-                        Color.Red.lighten(.85f)
+                        if (isSystemInDarkTheme()) Color.Red.lighten(.85f) else Color.Red
                     else
                         Color.Gray,
                 modifier = Modifier.fillMaxWidth()

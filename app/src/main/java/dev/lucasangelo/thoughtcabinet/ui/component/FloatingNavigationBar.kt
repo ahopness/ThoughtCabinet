@@ -60,7 +60,7 @@ data class FloatingNavigationExpandableItem(
 fun BoxScope.FloatingNavigationBar(
     tabItems: List<FloatingNavigationActionItem>,
     actionItems: List<FloatingNavigationItem>,
-    customOverlayTransparencyColor: Color =  overlayTransparencyColor,
+    customOverlayTransparencyColor: Color = overlayTransparencyColor(),
 ) {
     Box(
         modifier = Modifier

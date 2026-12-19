@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,7 +23,7 @@ fun DeleteConfirmationDialog(
     onConfirm: () -> Unit
 ) {
     AlertDialog(
-        containerColor = Color.Black,
+        containerColor = MaterialTheme.colorScheme.surface,
         icon = {
             Icon(
                 painter = painterResource(R.drawable.icon_delete),
