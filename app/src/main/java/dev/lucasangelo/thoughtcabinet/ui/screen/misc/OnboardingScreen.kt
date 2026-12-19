@@ -7,12 +7,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -52,11 +54,19 @@ fun OnboardingScreen(
         sharedPrefs.getBoolean("show_onboarding", true)
     }
 
+    val textColor = Color(0xFFC0C0C0)
+    val buttonColors = ButtonDefaults.buttonColors(
+        containerColor = Color(0xFFE0E0E0),
+        contentColor = Color(0xFF1C1B1F),
+    )
+
     PagerScaffold(
         title = "",
+        backgroundColor = Color(0xFF000000),
         canGoBack = !showOnboarding,
         onGoBackRequest = { rootNavController.popBackStack() },
         pageCount = 4,
+        customOverlayTransparencyColor = Color.Black.copy(0.75f),
         prelude = {
             val context = LocalContext.current
             val videoUri = "android.resource://${context.packageName}/${R.raw.background}"
@@ -85,6 +95,7 @@ fun OnboardingScreen(
                 PagerScaffoldContent(offsetDistance) {
                     Text(
                         text = stringResource(R.string.onboarding_welcome),
+                        color = textColor,
                         modifier = Modifier.offset(y = (50).dp)
                     )
                     Image(
@@ -105,10 +116,14 @@ fun OnboardingScreen(
                             append(stringResource(R.string.onboarding_desc_suffix))
                         },
                         textAlign = TextAlign.Center,
+                        color = textColor,
                         modifier = Modifier.fillMaxWidth()
                     )
 
-                    Text(stringResource(R.string.onboarding_description))
+                    Text(
+                        text = stringResource(R.string.onboarding_description),
+                        color = textColor
+                    )
                 }
             },
             {
@@ -123,16 +138,26 @@ fun OnboardingScreen(
                             append(".")
                         },
                         textAlign = TextAlign.Center,
+                        color = textColor,
                         modifier = Modifier.fillMaxWidth()
                     )
 
-                    Text(stringResource(R.string.onboarding_personas_description))
-                    Text(stringResource(R.string.onboarding_personas_board_hint))
+                    Text(
+                        text = stringResource(R.string.onboarding_personas_description),
+                        color = textColor
+                    )
+                    Text(
+                        text = stringResource(R.string.onboarding_personas_board_hint),
+                        color = textColor
+                    )
 
-                    Button(onClick = {
-                        rootNavController.navigate(EditPersonaRoute(null))
-                        onNextPageRequested()
-                    }) {
+                    Button(
+                        colors = buttonColors,
+                        onClick = {
+                            rootNavController.navigate(EditPersonaRoute(null))
+                            onNextPageRequested()
+                        }
+                    ) {
                         if (showOnboarding)
                             Text(stringResource(R.string.onboarding_create_first_persona))
                         else
@@ -142,21 +167,30 @@ fun OnboardingScreen(
             },
             {
                 PagerScaffoldContent(offsetDistance) {
-                    Text(stringResource(R.string.onboarding_import_recommendation))
+                    Text(
+                        text = stringResource(R.string.onboarding_import_recommendation),
+                        color = textColor
+                    )
 
-                    Text(stringResource(R.string.onboarding_setup_done))
+                    Text(
+                        text = stringResource(R.string.onboarding_setup_done),
+                        color = textColor
+                    )
 
-                    Button(onClick = {
-                        if (showOnboarding) {
-                            sharedPrefs.edit { putBoolean("show_onboarding", false) }
+                    Button(
+                        colors = buttonColors,
+                        onClick = {
+                            if (showOnboarding) {
+                                sharedPrefs.edit { putBoolean("show_onboarding", false) }
 
-                            rootNavController.navigate(HomeRoute) {
-                                popUpTo(OnboardingRoute) { inclusive = true }
+                                rootNavController.navigate(HomeRoute) {
+                                    popUpTo(OnboardingRoute) { inclusive = true }
+                                }
+                            } else {
+                                rootNavController.popBackStack()
                             }
-                        } else {
-                            rootNavController.popBackStack()
                         }
-                    }) {
+                    ) {
                         Text(stringResource(R.string.onboarding_enter_app))
                     }
                 }
