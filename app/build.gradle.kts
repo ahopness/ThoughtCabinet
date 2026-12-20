@@ -18,8 +18,8 @@ android {
         applicationId = "dev.lucasangelo.thoughtcabinet"
         minSdk = 26
         targetSdk = 36
-        versionCode = 15
-        versionName = "v1.2rev2"
+        versionCode = 16
+        versionName = "v1.2rev3"
     }
 
     buildTypes {
