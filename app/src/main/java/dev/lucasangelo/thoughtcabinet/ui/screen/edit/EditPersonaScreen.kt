@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -269,7 +270,14 @@ fun EditPersonaColorPicker(
             .padding(spacing)
     ) {
         val currentColorArgb = viewModel.personaColorTheme.toArgb()
+
+        val listState = rememberLazyListState()
+        LaunchedEffect(viewModel.hasLoadedPersona) {
+            listState.animateScrollToItem(PersonaColorPalette.map { it.toArgb() }.indexOf(currentColorArgb))
+        }
+
         LazyRow(
+            state = listState,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth()
